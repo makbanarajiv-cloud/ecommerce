@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Royal University | 50 Elite Programs</title>
+    <style>
+        /* --- Luxury Theme Variables --- */
+        :root {
+            --royal-blue: #0b1325;
+            --luxury-gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --pure-white: #ffffff;
+            --premium-gray: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Premium Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--royal-blue);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--luxury-gold);
+            border-radius: 4px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--royal-blue);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--pure-white);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--luxury-gold);
+        }
+
+        .back-home {
+            color: var(--luxury-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--luxury-gold);
+            padding: 0.5rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            background: var(--luxury-gold);
+            color: var(--royal-blue);
+        }
+
+        /* --- Main Layout --- */
+        .page-header {
+            background: linear-gradient(rgba(11, 19, 37, 0.9), rgba(11, 19, 37, 0.95)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-bottom: 3px solid var(--luxury-gold);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--luxury-gold);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .main-container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 3rem 2%;
+            gap: 2rem;
+        }
+
+        /* --- Elegant Sidebar Filter --- */
+        .sidebar {
+            width: 25%;
+            background: var(--royal-blue);
+            padding: 2rem;
+            border-radius: 4px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .sidebar h3 {
+            color: var(--pure-white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--luxury-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #a0a0a0;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 2px solid transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--luxury-gold);
+            border-left-color: var(--luxury-gold);
+            background: rgba(255, 255, 255, 0.03);
+            padding-left: 1.5rem;
+        }
+
+        /* --- Course Catalog Grid --- */
+        .catalog {
+            width: 75%;
+        }
+
+        .courses-count {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- Luxury Course Card --- */
+        .course-card {
+            background: var(--pure-white);
+            border: 1px solid rgba(11, 19, 37, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.12);
+            border-color: var(--luxury-gold);
+        }
+
+        .card-meta {
+            background: var(--premium-gray);
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--royal-blue);
+            font-weight: 600;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card-meta span {
+            color: var(--luxury-gold);
+        }
+
+        .card-body {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            color: var(--royal-blue);
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .subjects-box {
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 1rem;
+        }
+
+        .subjects-box h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--luxury-gold);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            background: var(--premium-gray);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            color: var(--text-dark);
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #060a14;
+            color: #a0a0a0;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 968px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .catalog {
+                width: 100%;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo">Imperial<span>Royal</span></div>
+            <a href="#" class="back-home">← Back To Main</a>
+        </div>
+    </header>
+
+    <!-- Page Title Hero -->
+    <div class="page-header">
+        <h1>Grand Course Prospectus</h1>
+        <p>Explore 50 Elite Academic Pathways Crafted for Future Leaders</p>
+    </div>
+
+    <!-- Main Dynamic Section -->
+    <div class="main-container">
+        
+        <!-- Sidebar Filter System -->
+        <aside class="sidebar">
+            <h3>Elite Faculties</h3>
+            <button class="filter-btn active" onclick="filterCatalog('all', this)">All Programs (50)</button>
+            <button class="filter-btn" onclick="filterCatalog('tech', this)">Engineering & Tech (9)</button>
+            <button class="filter-btn" onclick="filterCatalog('business', this)">Business & Economics (9)</button>
+            <button class="filter-btn" onclick="filterCatalog('medicine', this)">Medical & Life Sciences (8)</button>
+            <button class="filter-btn" onclick="filterCatalog('law', this)">Law & Governance (8)</button>
+            <button class="filter-btn" onclick="filterCatalog('arts', this)">Fine Arts & Design (8)</button>
+            <button class="filter-btn" onclick="filterCatalog('humanities', this)">Humanities & Philosophy (8)</button>
+        </aside>
+
+        <!-- Course Catalog Section -->
+        <main class="catalog">
+            <div class="courses-count" id="count-display">Showing all 50 prestigious paths</div>
+            
+            <div class="course-grid" id="course-grid-container">
+                <!-- 50 Cards will dynamically load efficiently via javascript structured arrays below -->
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Imperial Royal University. Premium Academic Prospectus. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Managed Highly Scalable Data Script -->
+    <script>
+        // Complete Registry of 50 Luxury Courses & Core Subjects
+        const coursesData = [
+            // --- TECHNOLOGY (9) ---
+            { id: 1, faculty: 'tech', duration: '4 Years', type: 'B.Tech Honors', name: 'Artificial Intelligence & Deep Learning', desc: 'Master advanced neural architectures, deep generative modeling, and computer vision ecosystems.', subjects: ['Neural Networks', 'Natural Language Processing', 'Generative AI', 'Computer Vision'] },
+            { id: 2, faculty: 'tech', duration: '4 Years', type: 'B.Sc Elite', name: 'Quantum Computing & Information Systems', desc: 'Explore quantum mechanics, cryptography algorithms, and next-generation processing topologies.', subjects: ['Quantum Mechanics', 'Qubit Algorithms', 'Quantum Encryption', 'Linear Algebra'] },
+            { id: 3, faculty: 'tech', duration: '4 Years', type: 'B.Tech Honors', name: 'Cyber Warfare & Advanced Defensive Ops', desc: 'Elite digital fortress building, threat intelligence modeling, and architectural cryptography.', subjects: ['Ethical Hacking', 'Threat Assessment', 'Malware Analysis', 'Network Cryptography'] },
+            { id: 4, faculty: 'tech', duration: '4 Years', type: 'B.Tech', name: 'Cloud Architecture & Global DevOps', desc: 'Designing massive scalable cloud computational frameworks for fortune 500 infrastructure.', subjects: ['Microservices', 'Kubernetes Ecosystem', 'AWS/Azure Advanced', 'Edge Computing'] },
+            { id: 5, faculty: 'tech', duration: '4 Years', type: 'B.Sc', name: 'Data Analytics & Predictive Science', desc: 'Harness enterprise metrics to forecast financial, structural, and behavioral trendlines.', subjects: ['Advanced R & Python', 'Predictive Modeling', 'Big Data Engineering', 'Statistical Theory'] },
+            { id: 6, faculty: 'tech', duration: '4 Years', type: 'B.Tech', name: 'Autonomous Systems & Robotics Engineering', desc: 'Engineer self-navigating systems, aerospace drones, and machine locomotion designs.', subjects: ['Kinematics', 'Control Systems', 'Sensor Fusion', 'Embedded C'] },
+            { id: 7, faculty: 'tech', duration: '2 Years', type: 'M.Tech Executive', name: 'Blockchain Systems Architecture', desc: 'Build fault-tolerant decentralized finance protocols and enterprise smart contracts.', subjects: ['Solidity Architecture', 'Consensus Algorithms', 'DeFi Frameworks', 'Hyperledger'] },
+            { id: 8, faculty: 'tech', duration: '4 Years', type: 'B.Tech', name: 'Bioinformatics & Computational Gene Mapping', desc: 'Intersecting algorithmic data frameworks with genetic mapping and organic molecule modeling.', subjects: ['Genomics Processing', 'Algorithm Design', 'Biostatistics', 'Molecular Modeling'] },
+            { id: 9, faculty: 'tech', duration: '4 Years', type: 'B.Tech', name: 'Full-Stack Software Engineering', desc: 'Craft high-performance modular consumer software and distributed backend architectures.', subjects: ['System Architecture', 'Database Sharding', 'UI/UX Orchestration', 'API Paradigms'] },
+
+            // --- BUSINESS (9) ---
+            { id: 10, faculty: 'business', duration: '2 Years', type: 'MBA Premium', name: 'Investment Banking & Asset Management', desc: 'Hedge fund operations, elite capital market navigation, and cross-border M&A strategies.', subjects: ['Corporate Valuation', 'Hedge Fund Strategy', 'Derivatives Trading', 'Risk Mitigation'] },
+            { id: 11, faculty: 'business', duration: '3 Years', type: 'BBA Elite', name: 'Luxury Brand Management & Curation', desc: 'Master consumer psychology, prestige tier pricing, and luxury global heritage management.', subjects: ['Prestige Marketing', 'Heritage Branding', 'Exclusivity Design', 'Retail Logistics'] },
+            { id: 12, faculty: 'business', duration: '3 Years', type: 'B.Sc Honors', name: 'Quantitative Finance & Algorithmic Trading', desc: 'Stochastic mathematics blended with automated high-frequency algorithmic trade development.', subjects: ['Stochastic Calculus', 'High-Frequency Models', 'Machine Learning Finance', 'Backtesting'] },
+            { id: 13, faculty: 'business', duration: '2 Years', type: 'MBA', name: 'Venture Capital & Corporate Incubation', desc: 'Financing disruptive innovations, valuation models, and seed-to-IPO trajectory designs.', subjects: ['Seed Funding Mechanics', 'Exit Strategies', 'Equity Structuring', 'Deal Flow Ops'] },
+            { id: 14, faculty: 'business', duration: '3 Years', type: 'B.Com Executive', name: 'International Trade & Geopolitical Commerce', desc: 'Navigating macro trade routes, custom protocols, tariffs, and transnational business metrics.', subjects: ['Global Supply Chain', 'Tariff Negotiation', 'Macroeconomics', 'Maritime Law'] },
+            { id: 15, faculty: 'business', duration: '3 Years', type: 'BBA', name: 'Enterprise Leadership & Organizational Psychology', desc: 'Master human dynamics, corporate behavioral architecture, and strategic crisis leadership.', subjects: ['Behavioral Economics', 'Crisis Strategy', 'Executive Presence', 'Negotiation Arts'] },
+            { id: 16, faculty: 'business', duration: '3 Years', type: 'B.Sc', name: 'Actuarial Science & Global Risk Assessment', desc: 'Evaluate financial probabilities, insurance mathematics, and long-term economic safety systems.', subjects: ['Probability Models', 'Life Contingencies', 'Risk Mathematical Modeling', 'Loss Reserves'] },
+            { id: 17, faculty: 'business', duration: '2 Years', type: 'M.Sc', name: 'FinTech Innovation & Digital Currencies', desc: 'The paradigm evolution of payment rails, digital assets, open banking API, and security tokens.', subjects: ['Neobanking Systems', 'Tokenomics', 'Digital Assets Law', 'Payment Protocols'] },
+            { id: 18, faculty: 'business', duration: '3 Years', type: 'BBA', name: 'Sustainable Green Energy Economics', desc: 'Manage financial assets inside carbon credits, wind/solar setups, and renewable investments.', subjects: ['Carbon Accounting', 'Renewable Infrastructure', 'ESG Directives', 'Energy Markets'] },
+
+            // --- MEDICINE (8) ---
+            { id: 19, faculty: 'medicine', duration: '5 Years', type: 'MD Elite', name: 'Neuroscience & Neurological Surgery', desc: 'Deep surgical techniques, brain mapping protocols, and cognitive path research.', subjects: ['Neuroanatomy', 'Synaptic Dynamics', 'Clinical Neurosurgery', 'Brain-Machine Interface'] },
+            { id: 20, faculty: 'medicine', duration: '5 Years', type: 'MD', name: 'Cardiovascular Medicine & Invasive Surgery', desc: 'Specialized focus on cardio-pathologies, advanced transplant logic, and vascular repair.', subjects: ['Vascular Biology', 'Echocardiography', 'Thoracic Surgical Ops', 'Cardio-Pharma'] },
+            { id: 21, faculty: 'medicine', duration: '4 Years', type: 'B.Sc Honors', name: 'Genetics, CRISPR & Molecular Engineering', desc: 'The forefront of gene-editing therapy, molecular biological rewrites, and hereditary repairs.', subjects: ['CRISPR Technology', 'Gene Therapy', 'Epigenetics', 'Cytogenetics'] },
+            { id: 22, faculty: 'medicine', duration: '4 Years', type: 'B.Pharma', name: 'Advanced Pharmaceutical Design & Oncological Chemistry', desc: 'Synthesizing targeted oncology compounds, modern immunotherapies, and clinical delivery pathways.', subjects: ['Medicinal Synthesis', 'Pharmacokinetics', 'Oncology Pathways', 'Toxicology'] },
+            { id: 23, faculty: 'medicine', duration: '5 Years', type: 'MD', name: 'Robotic Surgery & Nano-Medicine Technology', desc: 'Performing precision automated micro-surgeries utilizing automated arms and nanite tracking.', subjects: ['DaVinci System Controls', 'Micro-Nanites', 'Telemetry Controls', 'Tissue Bio-printing'] },
+            { id: 24, faculty: 'medicine', duration: '4 Years', type: 'B.Sc', name: 'Immunology & Global Epidemiology', desc: 'Researching vaccine development vectors, viral transmission mutations, and auto-immune paths.', subjects: ['Virology Research', 'Vaccine Biokinetics', 'Outbreak Containment', 'Immunopathology'] },
+            { id: 25, faculty: 'medicine', duration: '3 Years', type: 'M.Sc Clinical', name: 'Regenerative Medicine & Stem Cell Therapy', desc: 'Re-engineering cellular matrices, organ generation structures, and cellular replication.', subjects: ['Stem Cell Isolation', 'Bio-scaffolding', 'Tissue Regeneration', 'Pluripotency'] },
+            { id: 26, faculty: 'medicine', duration: '4 Years', type: 'B.Sc', name: 'Radiological Sciences & Nuclear Diagnostics', desc: 'Advanced imaging paradigms utilizing high-resonance systems and targeted isotopic tracking.', subjects: ['MRI Physics', 'PET Scanning Protocols', 'Isotopic Pathology', 'Radiation Biology'] },
+
+            // --- LAW (8) ---
+            { id: 27, faculty: 'law', duration: '5 Years', type: 'LL.B Integrated', name: 'International Constitutional Law & Human Rights', desc: 'Transnational legal structures, Geneva convention defense, and international court litigations.', subjects: ['Treaty Interpretations', 'Tribunal Architecture', 'Sovereignty Jurisprudence', 'Humanitarian Law'] },
+            { id: 28, faculty: 'law', duration: '5 Years', type: 'LL.B Integrated', name: 'Corporate Mergers, Acquisitions & Antitrust Law', desc: 'The complex legal architecture behind mega corporate integrations, anti-monopoly frameworks, and holdings.', subjects: ['Antitrust Statutes', 'M&A Contractual Formats', 'Securities Litigation', 'Tax Laws'] },
+            { id: 29, faculty: 'law', duration: '1 Year', type: 'LL.M Executive', name: 'Cyber Space Law & Intellectual Tech Property', desc: 'Resolving multi-nation digital asset ownership, global server jurisdiction, AI authorship copyrights.', subjects: ['Data Privacy Mandates', 'AI Intellectual Property', 'Crypto Asset Status', 'Digital Defamation'] },
+            { id: 30, faculty: 'law', duration: '5 Years', type: 'LL.B', name: 'Maritime Admiralty & Global Trade Law', desc: 'Legal code management of global open waters, oceanic container salvage, and deep ocean asset drilling.', subjects: ['Admiralty Jurisdiction', 'Salvage Contracts', 'International Water Lines', 'Freight Disputes'] },
+            { id: 31, faculty: 'law', duration: '5 Years', type: 'LL.B', name: 'Environmental Law, Carbon Trading & Global Policy', desc: 'Enforcing treaty compliances, emissions frameworks, and natural resource conservation law.', subjects: ['Climate Accord Mandates', 'Ecosystem Protection Acts', 'Carbon Credit Legalities', 'Litigation'] },
+            { id: 32, faculty: 'law', duration: '3 Years', type: 'B.A Governance', name: 'Diplomatic Relations & Geopolitical Strategy', desc: 'Shaping international treaty protocols, national espionage intelligence code systems, and strategic negotiation panels.', subjects: ['Embassy Protocol', 'Strategic Intelligence', 'Sanction Frameworks', 'Crisis Arbitration'] },
+            { id: 33, faculty: 'law', duration: '5 Years', type: 'LL.B', name: 'Forensic Criminal Jurisprudence', desc: 'Advanced integration of chemical analytics and digital evidence mapping into structural law.', subjects: ['Criminology Metrics', 'Evidentiary Chain Validation', 'Psychological Profiling', 'Ballistics Legality'] },
+            { id: 34, faculty: 'law', duration: '2 Years', type: 'LL.M', name: 'Aviation, Aerospace & Space Exploration Law', desc: 'Defining airspace commercialization limits, satellite orbit placement allocations, and space resource rights.', subjects: ['Orbit Allocation Laws', 'Commercial Flight Accords', 'Interstellar Accord Concepts', 'Liability Frameworks'] },
+
+            // --- ARTS (8) ---
+            { id: 35, faculty: 'arts', duration: '4 Years', type: 'B.Arch Elite', name: 'Luxury Urban Architecture & Spatial Design', desc: 'Elegantly sketching high-end skyscraper contours, sustainable luxury mansions, and smart city nodes.', subjects: ['Parametric CAD', 'Sustainable Materials', 'Aesthetic Symmetry', 'Urban Planning'] },
+            { id: 36, faculty: 'arts', duration: '3 Years', type: 'B.FA Premium', name: 'Cinematography, Direction & Advanced Media Production', desc: 'Premium cinematic storytelling, illumination optics control, and large-scale studio directing.', subjects: ['Lighting Aesthetics', 'Screenplay Architecture', 'Post-Production Grading', 'Acoustic Direction'] },
+            { id: 37, faculty: 'arts', duration: '3 Years', type: 'B.Des', name: 'Haute Couture Fashion Design & Textile Crafting', desc: 'High-end runway apparel composition, master structural sketching, and exclusive textile weave logic.', subjects: ['Textile Composition', 'Runway Show Design', 'Pattern Drafting', 'Apparel Marketing'] },
+            { id: 38, faculty: 'arts', duration: '3 Years', type: 'B.Des', name: 'High-End UI/UX Interaction Architecture', desc: 'Sculpting high-end web ecosystems, intuitive mobile navigation layers, and functional app models.', subjects: ['Cognitive Wireframes', 'Visual Hierarchy Theory', 'Prototyping Labs', 'Usability Testing'] },
+            { id: 39, faculty: 'arts', duration: '3 Years', type: 'B.FA', name: 'Symphonic Music Composition & Sound Engineering', desc: 'Classical orchestral curation mixed with modern digital audio synthesis.', subjects: ['Orchestration Scoring', 'Acoustics', 'Digital Wave Synthesizers', 'Studio Mixing'] },
+            { id: 40, faculty: 'arts', duration: '3 Years', type: 'B.Des', name: 'Automotive & Industrial Luxury Product Design', desc: 'Drafting supercar contours, premium watch mechanics, and modern high-end consumer appliances.', subjects: ['Aerodynamic Design', 'Ergonomics Metrics', 'Material Stress Curation', '3D Prototyping'] },
+            { id: 41, faculty: 'arts', duration: '3 Years', type: 'B.FA', name: 'Digital Art, Sculpting & CGI Animation', desc: 'Crafting premium virtual environments, characters, and high-fidelity textures.', subjects: ['3D Character Rigging', 'Texture Mapping', 'Visual Effects (VFX)', 'CGI Shading'] },
+            { id: 42, faculty: 'arts', duration: '4 Years', type: 'B.Arch', name: 'Eco-Landscape Architecture & Botanical Curation', desc: 'Blending organic elements with hardscape design for luxury mega resorts.', subjects: ['Horticultural Design', 'Hydrological Formats', 'Site Topography', 'Leisure Space Layouts'] },
+
+            // --- HUMANITIES (8) ---
+            { id: 43, faculty: 'humanities', duration: '3 Years', type: 'B.A Honors', name: 'Classical Philosophy & Epistemology', desc: 'Deep dive into structural logic, ethics, and foundational theories from Socrates to modernity.', subjects: ['Metaphysics', 'Ethics & Morals', 'Political Philosophy', 'Existentialism'] },
+            { id: 44, faculty: 'humanities', duration: '3 Years', type: 'B.A Honors', name: 'Global Archaeology & Ancient Civilizations', desc: 'Unearth structural timelines, read lost epigraphs, and conserve delicate museum artifacts.', subjects: ['Stratigraphy Analytics', 'Epigraphy Decoding', 'Artifact Preservation', 'Anthropology'] },
+            { id: 45, faculty: 'humanities', duration: '3 Years', type: 'B.A Elite', name: 'Cognitive Behavioral Psychology & Research', desc: 'Evaluate subconscious neuroses, behavioral conditioning models, and psychoanalytical systems.', subjects: ['Neuropsychology', 'Developmental Paths', 'Psychopathology', 'Research Methods'] },
+            { id: 46, faculty: 'humanities', duration: '3 Years', type: 'B.A', name: 'Creative Literature, Poetry & Philology', desc: 'Deconstruct language evolution, master long-form narrative structure, and compose editorial novels.', subjects: ['Philology Research', 'Narrative Architecture', 'Comparative Poetry', 'Creative Prose'] },
+            { id: 47, faculty: 'humanities', duration: '3 Years', type: 'B.A', name: 'World History, Warfare & Civilization Evolution', desc: 'Analyze structural shifts, historical empire rises, military strategies, and treaty aftermaths.', subjects: ['Historiography Theory', 'Military Strategy History', 'Industrial Evolutions', 'Renaissance Era'] },
+            { id: 48, faculty: 'humanities', duration: '3 Years', type: 'B.A', name: 'Socio-Cultural Anthropology & Human Dynamics', desc: 'Explore cultural variations, community structure setups, and societal progression frameworks.', subjects: ['Ethnographic Methods', 'Kinship Systems', 'Urban Sociology', 'Ritual Linguistics'] },
+            { id: 49, faculty: 'humanities', duration: '3 Years', type: 'B.A', name: 'Mass Communications, Media Ethics & Journalism', desc: 'Investigate news curation ethics, documentary directing, and global print/digital media syndication.', subjects: ['Investigative Methods', 'Media Jurisprudence', 'Broadcast Directing', 'Public Relations'] },
+            { id: 50, faculty: 'humanities', duration: '2 Years', type: 'M.A Executive', name: 'Theology, Comparative Religions & Mysticism', desc: 'Academic critique of historical global belief networks, textual interpretations, and cross-cultural rituals.', subjects: ['Hermeneutics Logic', 'Mysticism History', 'Sociology of Faith', 'Scriptural Analysis'] }
+        ];
+
+        // Function to render cards dynamically
+        function displayCourses(courses) {
+            const container = document.getElementById('course-grid-container');
+            container.innerHTML = '';
+            
+            courses.forEach(course => {
+                const card = document.createElement('div');
+                card.className = `course-card`;
+                card.setAttribute('data-faculty', course.faculty);
+                
+                let tagsHTML = '';
+                course.subjects.forEach(subject => {
+                    tagsHTML += `<span class="tag">${subject}</span>`;
+                });
+
+                card.innerHTML = `
+                    <div class="card-meta">
+                        <span>${course.type}</span>
+                        <div>⏱ ${course.duration}</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>${course.name}</h3>
+                        <p>${course.desc}</p>
+                        <div class="subjects-box">
+                            <h4>Core Curriculum</h4>
+                            <div class="tags">${tagsHTML}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Sidebar Filter Control Function
+        function filterCatalog(category, buttonElement) {
+            // Remove active status from all buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Activate current button
+            buttonElement.classList.add('active');
+
+            const countDisplay = document.getElementById('count-display');
+
+            if (category === 'all') {
+                displayCourses(coursesData);
+                countDisplay.textContent = `Showing all 50 prestigious paths`;
+            } else {
+                const filtered = coursesData.filter(c => c.faculty === category);
+                displayCourses(filtered);
+                countDisplay.textContent = `Showing ${filtered.length} exceptional programs within this faculty`;
+            }
+        }
+
+        // Initialize display with all 50 courses on page load
+        window.onload = () => {
+            displayCourses(coursesData);
+        };
+    </script>
+</body>
+</html>
