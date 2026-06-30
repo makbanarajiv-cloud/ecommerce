@@ -3,230 +3,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex State University</title>
+    <title>Imperial Royal University | Luxury Academic Excellence</title>
     <style>
+        /* --- Luxury Theme Variables --- */
+        :root {
+            --royal-blue: #0b1325;
+            --luxury-gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --pure-white: #ffffff;
+            --premium-gray: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
         /* --- Reset & Base Styles --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #0a2540;
-            --secondary: #639fab;
-            --accent: #f2a900;
-            --light: #f8f9fa;
-            --dark: #333333;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
         }
 
         body {
-            color: var(--dark);
-            line-height: 1.6;
-            background-color: #fff;
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--royal-blue);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--luxury-gold);
+            border-radius: 5px;
         }
 
-        /* --- Header & Navigation --- */
+        /* --- Header & Luxury Navigation --- */
         header {
-            background-color: var(--primary);
-            color: white;
+            background-color: rgba(11, 19, 37, 0.98);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
         }
 
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 5%;
-            max-width: 1200px;
+            padding: 1.5rem 8%;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--pure-white);
+            text-transform: uppercase;
         }
 
         .logo span {
-            color: var(--accent);
+            color: var(--luxury-gold);
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 3rem;
         }
 
         .nav-links a {
+            color: var(--pure-white);
+            text-decoration: none;
+            font-size: 1rem;
             font-weight: 500;
-            transition: color 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--luxury-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         .nav-links a:hover {
-            color: var(--accent);
+            color: var(--luxury-gold);
         }
 
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
+        .cta-btn {
+            background: transparent;
+            border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
         }
 
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background-color: white;
-            border-radius: 2px;
+        .cta-btn:hover {
+            background: var(--luxury-gold);
+            color: var(--royal-blue);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
         }
 
-        /* --- Hero Section --- */
+        /* --- Hero Section (Cinematic & Luxury) --- */
         .hero {
-            background: linear-gradient(rgba(10, 37, 64, 0.75), rgba(10, 37, 64, 0.75)), 
-                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
-            height: 70vh;
+            height: 90vh;
+            background: linear-gradient(rgba(11, 19, 37, 0.8), rgba(11, 19, 37, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center;
-            color: white;
-            padding: 0 1rem;
+            color: var(--pure-white);
+            padding: 0 2rem;
         }
 
         .hero-content h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            font-weight: 800;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--luxury-gold);
+            display: block;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
         .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-style: italic;
+            color: #e0e0e0;
         }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--primary);
-            padding: 0.8rem 2rem;
-            border-radius: 4px;
-            font-weight: bold;
-            transition: transform 0.2s, background-color 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            background-color: #e09b00;
-        }
-
-        /* --- Info Grid Section --- */
-        .section-padding {
-            padding: 5rem 5%;
-            max-width: 1200px;
+        /* --- Section Styling --- */
+        .section-container {
+            padding: 7rem 8%;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
-        .section-title {
+        .hello-heading {
             text-align: center;
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .luxury-heading span {
+            color: var(--luxury-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .luxury-heading h2 {
+            font-size: 3rem;
+            color: var(--royal-blue);
+            margin-top: 0.5rem;
             position: relative;
         }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background-color: var(--accent);
-            margin: 10px auto 0;
-        }
-
-        .grid-3 {
+        /* --- Courses & Subjects Grid --- */
+        .courses-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
         }
 
-        .card {
-            background: var(--light);
-            border-radius: 8px;
+        .course-card {
+            background: var(--pure-white);
+            border: 1px solid rgba(11, 19, 37, 0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.1);
+            border-color: var(--luxury-gold);
+        }
+
+        .course-img-container {
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+            height: 250px;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card-img {
+        .course-img {
             width: 100%;
-            height: 200px;
+            height: 100%;
             object-fit: cover;
+            transition: var(--transition);
         }
 
-        .card-content {
-            padding: 1.5rem;
+        .course-card:hover .course-img {
+            transform: scale(1.1);
         }
 
-        .card-content h3 {
-            margin-bottom: 0.5rem;
-            color: var(--primary);
+        .course-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--royal-blue);
+            color: var(--luxury-gold);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--luxury-gold);
         }
 
-        /* --- Stats Section --- */
-        .stats-bg {
-            background-color: var(--primary);
-            color: white;
+        .course-info {
+            padding: 2.5rem;
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
+        .course-info h3 {
+            font-size: 1.6rem;
+            color: var(--royal-blue);
+            margin-bottom: 1rem;
+        }
+
+        .course-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Subjects List Tag Styling */
+        .subject-tags {
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+
+        .subject-tags h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--luxury-gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--premium-gray);
+            color: var(--royal-blue);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 3px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* --- Premium Features Banner --- */
+        .premium-banner {
+            background-color: var(--royal-blue);
+            color: var(--pure-white);
             text-align: center;
+            padding: 6rem 2rem;
+            border-top: 2px solid var(--luxury-gold);
+            border-bottom: 2px solid var(--luxury-gold);
         }
 
-        .stat-item h2 {
-            font-size: 3rem;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
+        .banner-content h2 {
+            font-size: 2.5rem;
+            color: var(--luxury-gold);
+            margin-bottom: 1rem;
         }
 
-        /* --- Footer --- */
+        .banner-content p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* --- Footer (Luxury End) --- */
         footer {
-            background-color: #111;
-            color: #ccc;
-            padding: 3rem 5% 1rem;
+            background-color: #060a14;
+            color: #a0a0a0;
+            padding: 5rem 8% 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
         }
 
         .footer-col h4 {
-            color: white;
-            margin-bottom: 1.2rem;
+            color: var(--luxury-gold);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
         }
 
         .footer-col ul {
@@ -234,193 +346,250 @@
         }
 
         .footer-col ul li {
-            margin-bottom: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul li a {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: var(--transition);
         }
 
         .footer-col ul li a:hover {
-            color: white;
+            color: var(--luxury-gold);
+            padding-left: 5px;
         }
 
         .footer-bottom {
             text-align: center;
-            border-top: 1px solid #333;
-            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem;
             font-size: 0.9rem;
+            letter-spacing: 1px;
         }
 
-        /* --- Responsive Media Queries --- */
-        @media (max-width: 768px) {
+        /* --- Mobile Responsive Menu --- */
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 2px;
+            background-color: var(--luxury-gold);
+            margin: 5px;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 968px) {
             .nav-links {
                 display: none;
-                flex-direction: column;
                 position: absolute;
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background-color: var(--primary);
-                padding: 1.5rem;
-                gap: 1.5rem;
+                background: var(--royal-blue);
+                flex-direction: column;
                 text-align: center;
-                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+                gap: 2rem;
+                border-bottom: 1px solid var(--luxury-gold);
             }
 
             .nav-links.active {
                 display: flex;
             }
 
-            .menu-toggle {
-                display: flex;
+            .burger {
+                display: block;
             }
 
             .hero-content h1 {
-                font-size: 2.2rem;
+                font-size: 2.5rem;
+            }
+            
+            .cta-btn {
+                display: none; /* Mobile me clean look ke liye */
             }
         }
     </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <header>
         <nav class="navbar">
-            <a href="#" class="logo">APEX<span>UNI</span></a>
-            <div class="menu-toggle" id="mobile-menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-links" id="nav-list">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Academics</a></li>
-                <li><a href="#">Admissions</a></li>
-                <li><a href="#">Campus Life</a></li>
-                <li><a href="#">Contact</a></li>
+            <div class="logo">Imperial<span>Royal</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Programs</a></li>
+                <li><a href="#about">Legacy</a></li>
+                <li><a href="#contact">Admissions</a></li>
             </ul>
+            <button class="cta-btn">Apply Now</button>
+            <div class="burger" id="burgerMenu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
         </nav>
     </header>
 
-    <section class="hero">
+    <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Minds Boundless. Futures Bright.</h1>
-            <p>Join a community dedicated to global excellence, practical research, and fostering the leaders of tomorrow.</p>
-            <a href="#" class="btn">Explore Programs</a>
+            <h1><span>Welcome To Legacy</span>Where Knowledge Meets Royalty</h1>
+            <p>"Nurturing global leaders, innovators, and visionaries through elite education and timeless academic heritage."</p>
+            <button class="cta-btn" style="background: var(--luxury-gold); color: var(--royal-blue); padding: 1rem 2.5rem;">Explore Our Faculty</button>
         </div>
     </section>
 
-    <section class="section-padding">
-        <h2 class="section-title">Our Programs</h2>
-        <div class="grid-3">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=500&q=80" alt="Science Lab" class="card-img">
-                <div class="card-content">
-                    <h3>School of Sciences</h3>
-                    <p>Dive deep into cutting-edge research, biotechnology, and physics in our state-of-the-art laboratory facilities.</p>
+    <section class="section-container" id="courses">
+        <div class="luxury-heading">
+            <span>Prestigious Curriculums</span>
+            <h2>Our World-Class Courses</h2>
+        </div>
+
+        <div class="courses-grid">
+            
+            <div class="course-card">
+                <div class="course-img-container">
+                    <span class="course-badge">4 Years Degree</span>
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Technology" class="course-img">
+                </div>
+                <div class="course-info">
+                    <h3>School of Advanced Technology</h3>
+                    <p>Fostering elite computational thinking, deep tech integration, and future-ready artificial intelligence solutions.</p>
+                    
+                    <div class="subject-tags">
+                        <h4>Core Subjects:</h4>
+                        <div class="tag-container">
+                            <span class="tag">Artificial Intelligence</span>
+                            <span class="tag">Data Science</span>
+                            <span class="tag">Cyber Security</span>
+                            <span class="tag">Quantum Computing</span>
+                            <span class="tag">Blockchain Architecture</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80" alt="Coding on laptop" class="card-img">
-                <div class="card-content">
-                    <h3>Engineering & Tech</h3>
-                    <p>Build software, architectures, and systems that will define the digital transformation of the next generation.</p>
+
+            <div class="course-card">
+                <div class="course-img-container">
+                    <span class="course-badge">2 Years Master</span>
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Business" class="course-img">
+                </div>
+                <div class="course-info">
+                    <h3>Global Business Strategy</h3>
+                    <p>Designed for the next generation of international CEOs, hedge fund managers, and luxury brand strategists.</p>
+                    
+                    <div class="subject-tags">
+                        <h4>Core Subjects:</h4>
+                        <div class="tag-container">
+                            <span class="tag">Investment Banking</span>
+                            <span class="tag">Luxury Marketing</span>
+                            <span class="tag">Global Economics</span>
+                            <span class="tag">Corporate Law</span>
+                            <span class="tag">Venture Capital</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80" alt="Business meeting" class="card-img">
-                <div class="card-content">
-                    <h3>Business School</h3>
-                    <p>Develop leadership skills and data-driven strategy to excel in the competitive global economy.</p>
+
+            <div class="course-card">
+                <div class="course-img-container">
+                    <span class="course-badge">5 Years Integrated</span>
+                    <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80" alt="Sciences" class="course-img">
+                </div>
+                <div class="course-info">
+                    <h3>Institute of Medical Sciences</h3>
+                    <p>Combining world-renowned medical research with cutting-edge surgical technology and human biology.</p>
+                    
+                    <div class="subject-tags">
+                        <h4>Core Subjects:</h4>
+                        <div class="tag-container">
+                            <span class="tag">Neuroscience</span>
+                            <span class="tag">Genetics</span>
+                            <span class="tag">Cardiology</span>
+                            <span class="tag">Robotic Surgery</span>
+                            <span class="tag">Bio-Medical Ethics</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <div class="course-card">
+                <div class="course-img-container">
+                    <span class="course-badge">3 Years Degree</span>
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Arts" class="course-img">
+                </div>
+                <div class="course-info">
+                    <h3>Fine Arts & Architecture</h3>
+                    <p>Celebrating classical aesthetics, premium architecture design, and high-end cinematic curation.</p>
+                    
+                    <div class="subject-tags">
+                        <h4>Core Subjects:</h4>
+                        <div class="tag-container">
+                            <span class="tag">Aesthetic Philosophy</span>
+                            <span class="tag">Urban Architecture</span>
+                            <span class="tag">Cinematography</span>
+                            <span class="tag">Digital Sculpting</span>
+                            <span class="tag">Art History</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <div class="stats-bg">
-        <section class="section-padding stats-grid">
-            <div class="stat-item">
-                <h2>15k+</h2>
-                <p>Active Students</p>
-            </div>
-            <div class="stat-item">
-                <h2>120+</h2>
-                <p>Programs Offered</p>
-            </div>
-            <div class="stat-item">
-                <h2>14:1</h2>
-                <p>Student-Faculty Ratio</p>
-            </div>
-            <div class="stat-item">
-                <h2>94%</h2>
-                <p>Employment Rate</p>
-            </div>
-        </section>
-    </div>
-
-    <section class="section-padding">
-        <h2 class="section-title">Latest News & Events</h2>
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-content">
-                    <small style="color: var(--secondary); font-weight: bold;">June 25, 2026</small>
-                    <h3 style="margin-top: 0.5rem;">New Renewable Energy Lab Opens</h3>
-                    <p>The university secures a $5M grant to pioneer advancements in solar and hydrogen energy technology.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-content">
-                    <small style="color: var(--secondary); font-weight: bold;">June 18, 2026</small>
-                    <h3 style="margin-top: 0.5rem;">Global Alumni Summit 2026</h3>
-                    <p>Graduates from over 40 countries gather on campus this weekend to mentor current undergraduate students.</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-content">
-                    <small style="color: var(--secondary); font-weight: bold;">June 10, 2026</small>
-                    <h3 style="margin-top: 0.5rem;">Admissions Open for Fall Term</h3>
-                    <p>Applications for the upcoming Fall semester are officially open. Check details regarding scholarships.</p>
-                </div>
-            </div>
+    <section class="premium-banner">
+        <div class="banner-content">
+            <h2>Shaping Elite Destinies Since 1926</h2>
+            <p>"Ranked #1 in Global Infrastructure and International Student Satisfaction."</p>
         </div>
     </section>
 
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>Contact Us</h4>
+                <h4>The University</h4>
                 <ul>
-                    <li>123 University Ave, Cityville</li>
-                    <li>Phone: (555) 019-2834</li>
-                    <li>Email: info@apexuni.edu</li>
+                    <li><a href="#">Our Heritage</a></li>
+                    <li><a href="#">President's Message</a></li>
+                    <li><a href="#">Global Rankings</a></li>
+                    <li><a href="#">Campus Virtual Tour</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4>Admissions</h4>
                 <ul>
-                    <li><a href="#">Apply Online</a></li>
-                    <li><a href="#">Tuition & Fees</a></li>
-                    <li><a href="#">Campus Map</a></li>
-                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Elite Fellowships</a></li>
+                    <li><a href="#">Fee Structure</a></li>
+                    <li><a href="#">International Students</a></li>
+                    <li><a href="#">Scholarships</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="#">Student Portal</a></li>
-                    <li><a href="#">Library</a></li>
-                    <li><a href="#">IT Helpdesk</a></li>
-                    <li><a href="#">Research Directory</a></li>
+                <h4>Contact Details</h4>
+                <ul style="color: #cbd5e1;">
+                    <li style="margin-bottom: 0.5rem;">📍 77 Royal Crest Avenue, Elite Enclave</li>
+                    <li style="margin-bottom: 0.5rem;">📞 +1 (800) 999-ROYAL</li>
+                    <li style="margin-bottom: 0.5rem;">✉️ admissions@imperialroyal.edu</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Apex State University. All Rights Reserved.</p>
+            <p>&copy; 2026 Imperial Royal University. Crafted for Elite Minds.</p>
         </div>
     </footer>
 
     <script>
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navList = document.getElementById('nav-list');
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navLinks = document.getElementById('navLinks');
 
-        mobileMenu.addEventListener('click', () => {
-            navList.classList.toggle('active');
+        burgerMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
         });
     </script>
 </body>
