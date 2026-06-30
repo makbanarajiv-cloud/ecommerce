@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Royal University | Luxury Fee Structure Registry</title>
+    <style>
+        /* --- Luxury Theme Variables --- */
+        :root {
+            --royal-blue: #0b1325;
+            --luxury-gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --pure-white: #ffffff;
+            --premium-gray: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Premium Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--royal-blue);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--luxury-gold);
+            border-radius: 4px;
+        }
+
+        /* --- Header Nav --- */
+        header {
+            background-color: var(--royal-blue);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--pure-white);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--luxury-gold);
+        }
+
+        .back-home {
+            color: var(--luxury-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--luxury-gold);
+            padding: 0.5rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            background: var(--luxury-gold);
+            color: var(--royal-blue);
+        }
+
+        /* --- Banner Header --- */
+        .page-header {
+            background: linear-gradient(rgba(11, 19, 37, 0.92), rgba(11, 19, 37, 0.96)), 
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-bottom: 3px solid var(--luxury-gold);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--luxury-gold);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        /* --- Layout Grid --- */
+        .main-container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 3rem 2%;
+            gap: 2rem;
+        }
+
+        /* --- Sidebar Filter --- */
+        .sidebar {
+            width: 25%;
+            background: var(--royal-blue);
+            padding: 2rem;
+            border-radius: 4px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .sidebar h3 {
+            color: var(--pure-white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--luxury-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .filter-btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #a0a0a0;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 2px solid transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--luxury-gold);
+            border-left-color: var(--luxury-gold);
+            background: rgba(255, 255, 255, 0.03);
+            padding-left: 1.5rem;
+        }
+
+        /* --- Fee Schedule Catalog --- */
+        .catalog {
+            width: 75%;
+        }
+
+        .quick-note {
+            background: var(--premium-gray);
+            border-left: 3px solid var(--luxury-gold);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: var(--royal-blue);
+            font-weight: 500;
+        }
+
+        .fee-table-container {
+            overflow-x: auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(11, 19, 37, 0.05);
+            border-radius: 4px;
+        }
+
+        /* --- Luxury Table Design --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--royal-blue);
+            color: var(--luxury-gold);
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--luxury-gold);
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background-color: rgba(212, 175, 55, 0.04);
+            color: var(--royal-blue);
+        }
+
+        .course-title-cell {
+            font-weight: 600;
+            color: var(--royal-blue);
+        }
+
+        .fee-amt {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* --- Fee Breakdown Modal Popup Mechanism --- */
+        .info-btn {
+            background: transparent;
+            border: 1px solid rgba(11, 19, 37, 0.2);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-btn:hover {
+            border-color: var(--luxury-gold);
+            background: var(--luxury-gold);
+            color: var(--royal-blue);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #060a14;
+            color: #a0a0a0;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Responsive Layout --- */
+        @media (max-width: 968px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .catalog {
+                width: 100%;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo">Imperial<span>Royal</span></div>
+            <a href="#" class="back-home">← Back To Main</a>
+        </div>
+    </header>
+
+    <!-- Page Title Hero -->
+    <div class="page-header">
+        <h1>Tuition & Investments Registry</h1>
+        <p>Comprehensive Annual Academic Fees Structure in Indian Rupee (INR)</p>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="main-container">
+        
+        <!-- Sidebar Filter Tabs -->
+        <aside class="sidebar">
+            <h3>Elite Faculties</h3>
+            <button class="filter-btn active" onclick="filterFees('all', this)">All Programs (50)</button>
+            <button class="filter-btn" onclick="filterFees('tech', this)">Engineering & Tech (9)</button>
+            <button class="filter-btn" onclick="filterFees('business', this)">Business & Management (9)</button>
+            <button class="filter-btn" onclick="filterFees('medicine', this)">Medical Sciences (8)</button>
+            <button class="filter-btn" onclick="filterFees('law', this)">Law & Governance (8)</button>
+            <button class="filter-btn" onclick="filterFees('arts', this)">Fine Arts & Architecture (8)</button>
+            <button class="filter-btn" onclick="filterFees('humanities', this)">Humanities & Socials (8)</button>
+        </aside>
+
+        <!-- Fees Table Catalog Grid -->
+        <main class="catalog">
+            <div class="quick-note">
+                ✨ <strong>Note on Excellence Infrastructure:</strong> The listed fees are calculated <strong>Per Annum (Yearly)</strong> and cover premium laboratory access, global digital library subscriptions, and luxury campus amenities.
+            </div>
+            
+            <div class="fee-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Program ID</th>
+                            <th>Degree Type</th>
+                            <th>Course / Program Name</th>
+                            <th>Duration</th>
+                            <th>Annual Tuition Fee (INR)</th>
+                            <th>Breakdown</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fee-table-body">
+                        <!-- Dynamic Loading of 50 Structured Financial Registries -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Imperial Royal University. Premium Financial Prospectus. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Managed Highly Scalable Data Script -->
+    <script>
+        // Production Grade Financial Dataset mapping exactly 50 Luxury Courses
+        const financialRegistry = [
+            // --- TECHNOLOGY (9) ---
+            { id: "IRU-TECH-01", faculty: "tech", type: "B.Tech Honors", name: "Artificial Intelligence & Deep Learning", duration: "4 Years", fee: 450000 },
+            { id: "IRU-TECH-02", faculty: "tech", type: "B.Sc Elite", name: "Quantum Computing & Information Systems", duration: "4 Years", fee: 420000 },
+            { id: "IRU-TECH-03", faculty: "tech", type: "B.Tech Honors", name: "Cyber Warfare & Advanced Defensive Ops", duration: "4 Years", fee: 390000 },
+            { id: "IRU-TECH-04", faculty: "tech", type: "B.Tech", name: "Cloud Architecture & Global DevOps", duration: "4 Years", fee: 350000 },
+            { id: "IRU-TECH-05", faculty: "tech", type: "B.Sc", name: "Data Analytics & Predictive Science", duration: "4 Years", fee: 320000 },
+            { id: "IRU-TECH-06", faculty: "tech", type: "B.Tech", name: "Autonomous Systems & Robotics Engineering", duration: "4 Years", fee: 410000 },
+            { id: "IRU-TECH-07", faculty: "tech", type: "M.Tech Exec", name: "Blockchain Systems Architecture", duration: "2 Years", fee: 480000 },
+            { id: "IRU-TECH-08", faculty: "tech", type: "B.Tech", name: "Bioinformatics & Computational Gene Mapping", duration: "4 Years", fee: 360000 },
+            { id: "IRU-TECH-09", faculty: "tech", type: "B.Tech", name: "Full-Stack Software Engineering", duration: "4 Years", fee: 310000 },
+
+            // --- BUSINESS & MANAGEMENT (9) ---
+            { id: "IRU-BUS-10", faculty: "business", type: "MBA Premium", name: "Investment Banking & Asset Management", duration: "2 Years", fee: 750000 },
+            { id: "IRU-BUS-11", faculty: "business", type: "BBA Elite", name: "Luxury Brand Management & Curation", duration: "3 Years", fee: 600000 },
+            { id: "IRU-BUS-12", faculty: "business", type: "B.Sc Honors", name: "Quantitative Finance & Algorithmic Trading", duration: "3 Years", fee: 550000 },
+            { id: "IRU-BUS-13", faculty: "business", type: "MBA", name: "Venture Capital & Corporate Incubation", duration: "2 Years", fee: 680000 },
+            { id: "IRU-BUS-14", faculty: "business", type: "B.Com Exec", name: "International Trade & Geopolitical Commerce", duration: "3 Years", fee: 400000 },
+            { id: "IRU-BUS-15", faculty: "business", type: "BBA", name: "Enterprise Leadership & Organizational Psychology", duration: "3 Years", fee: 450000 },
+            { id: "IRU-BUS-16", faculty: "business", type: "B.Sc", name: "Actuarial Science & Global Risk Assessment", duration: "3 Years", fee: 420000 },
+            { id: "IRU-BUS-17", faculty: "business", type: "M.Sc", name: "FinTech Innovation & Digital Currencies", duration: "2 Years", fee: 500000 },
+            { id: "IRU-BUS-18", faculty: "business", type: "BBA", name: "Sustainable Green Energy Economics", duration: "3 Years", fee: 380000 },
+
+            // --- MEDICAL SCIENCES (8) ---
+            { id: "IRU-MED-19", faculty: "medicine", type: "MD Elite", name: "Neuroscience & Neurological Surgery", duration: "5 Years", fee: 1250000 },
+            { id: "IRU-MED-20", faculty: "medicine", type: "MD", name: "Cardiovascular Medicine & Invasive Surgery", duration: "5 Years", fee: 1100000 },
+            { id: "IRU-MED-21", faculty: "medicine", type: "B.Sc Honors", name: "Genetics, CRISPR & Molecular Engineering", duration: "4 Years", fee: 650000 },
+            { id: "IRU-MED-22", faculty: "medicine", type: "B.Pharma", name: "Advanced Pharmaceutical Design & Oncology", duration: "4 Years", fee: 480000 },
+            { id: "IRU-MED-23", faculty: "medicine", type: "MD", name: "Robotic Surgery & Nano-Medicine Technology", duration: "5 Years", fee: 1300000 },
+            { id: "IRU-MED-24", faculty: "medicine", type: "B.Sc", name: "Immunology & Global Epidemiology", duration: "4 Years", fee: 520000 },
+            { id: "IRU-MED-25", faculty: "medicine", type: "M.Sc Clinical", name: "Regenerative Medicine & Stem Cell Therapy", duration: "3 Years", fee: 700000 },
+            { id: "IRU-MED-26", faculty: "medicine", type: "B.Sc", name: "Radiological Sciences & Nuclear Diagnostics", duration: "4 Years", fee: 460000 },
+
+            // --- LAW & GOVERNANCE (8) ---
+            { id: "IRU-LAW-27", faculty: "law", type: "LL.B Integrated", name: "International Constitutional Law & Human Rights", duration: "5 Years", fee: 380000 },
+            { id: "IRU-LAW-28", faculty: "law", type: "LL.B Integrated", name: "Corporate Mergers, Acquisitions & Antitrust Law", duration: "5 Years", fee: 420000 },
+            { id: "IRU-LAW-29", faculty: "law", type: "LL.M Exec", name: "Cyber Space Law & Intellectual Tech Property", duration: "1 Year",  fee: 500000 },
+            { id: "IRU-LAW-30", faculty: "law", type: "LL.B", name: "Maritime Admiralty & Global Trade Law", duration: "5 Years", fee: 350000 },
+            { id: "IRU-LAW-31", faculty: "law", type: "LL.B", name: "Environmental Law, Carbon Trading & Policy", duration: "5 Years", fee: 340000 },
+            { id: "IRU-LAW-32", faculty: "law", type: "B.A Governance", name: "Diplomatic Relations & Geopolitical Strategy", duration: "3 Years", fee: 310000 },
+            { id: "IRU-LAW-33", faculty: "law", type: "LL.B", name: "Forensic Criminal Jurisprudence", duration: "5 Years", fee: 390000 },
+            { id: "IRU-LAW-34", faculty: "law", type: "LL.M", name: "Aviation, Aerospace & Space Exploration Law", duration: "2 Years", fee: 460000 },
+
+            // --- FINE ARTS & ARCHITECTURE (8) ---
+            { id: "IRU-ART-35", faculty: "arts", type: "B.Arch Elite", name: "Luxury Urban Architecture & Spatial Design", duration: "4 Years", fee: 520000 },
+            { id: "IRU-ART-36", faculty: "arts", type: "B.FA Premium", name: "Cinematography, Direction & Media Production", duration: "3 Years", fee: 480000 },
+            { id: "IRU-ART-37", faculty: "arts", type: "B.Des", name: "Haute Couture Fashion Design & Textile Crafting", duration: "3 Years", fee: 450000 },
+            { id: "IRU-ART-38", faculty: "arts", type: "B.Des", name: "High-End UI/UX Interaction Architecture", duration: "3 Years", fee: 390000 },
+            { id: "IRU-ART-39", faculty: "arts", type: "B.FA", name: "Symphonic Music Composition & Sound Engineering", duration: "3 Years", fee: 410000 },
+            { id: "IRU-ART-40", faculty: "arts", type: "B.Des", name: "Automotive & Industrial Luxury Product Design", duration: "3 Years", fee: 580000 },
+            { id: "IRU-ART-41", faculty: "arts", type: "B.FA", name: "Digital Art, Sculpting & CGI Animation", duration: "3 Years", fee: 370000 },
+            { id: "IRU-ART-42", faculty: "arts", type: "B.Arch", name: "Eco-Landscape Architecture & Botanical Curation", duration: "4 Years", fee: 440000 },
+
+            // --- HUMANITIES & SOCIALS (8) ---
+            { id: "IRU-HUM-43", faculty: "humanities", type: "B.A Honors", name: "Classical Philosophy & Epistemology", duration: "3 Years", fee: 250000 },
+            { id: "IRU-HUM-44", faculty: "humanities", type: "B.A Honors", name: "Global Archaeology & Ancient Civilizations", duration: "3 Years", fee: 280000 },
+            { id: "IRU-HUM-45", faculty: "humanities", type: "B.A Elite", name: "Cognitive Behavioral Psychology & Research", duration: "3 Years", fee: 290000 },
+            { id: "IRU-HUM-46", faculty: "humanities", type: "B.A", name: "Creative Literature, Poetry & Philology", duration: "3 Years", fee: 230000 },
+            { id: "IRU-HUM-47", faculty: "humanities", type: "B.A", name: "World History, Warfare & Civilization Evolution", duration: "3 Years", fee: 240000 },
+            { id: "IRU-HUM-48", faculty: "humanities", type: "B.A", name: "Socio-Cultural Anthropology & Human Dynamics", duration: "3 Years", fee: 220000 },
+            { id: "IRU-HUM-49", faculty: "humanities", type: "B.A", name: "Mass Communications, Media Ethics & Journalism", duration: "3 Years", fee: 320000 },
+            { id: "IRU-HUM-50", faculty: "humanities", type: "M.A Exec", name: "Theology, Comparative Religions & Mysticism", duration: "2 Years", fee: 270000 }
+        ];
+
+        // Format system inside Indian Rupee Locale (e.g. 5,00,000)
+        function formatINR(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Render Table Rows Dynamically
+        function renderFeeTable(dataset) {
+            const tbody = document.getElementById('fee-table-body');
+            tbody.innerHTML = '';
+
+            dataset.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="font-family: monospace; font-size:0.85rem; color:var(--luxury-gold); font-weight:bold;">${item.id}</td>
+                    <td><span style="background: var(--premium-gray); padding: 2px 6px; font-size:0.8rem; font-weight:500;">${item.type}</span></td>
+                    <td class="course-title-cell">${item.name}</td>
+                    <td>${item.duration}</td>
+                    <td class="fee-amt">${formatINR(item.fee)}</td>
+                    <td><button class="info-btn" onclick="showBreakdown('${item.name}', ${item.fee})">View</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Quick Calculation Alert Logic
+        function showBreakdown(courseName, tuition) {
+            const developmentFund = tuition * 0.10; // 10% Infrastructure Fund
+            const libraryExamFee = 25000;
+            const refundableSecurity = 50000;
+            const totalAnnualInvestment = tuition + developmentFund + libraryExamFee;
+
+            alert(
+                `==============================\n` +
+                `IMPERIAL ROYAL UNIVERSITY FINANCIAL BREAKDOWN\n` +
+                `==============================\n` +
+                `Course: ${courseName}\n\n` +
+                `1. Annual Base Tuition: ${formatINR(tuition)}\n` +
+                `2. Premium Infrastructure Fund (10%): ${formatINR(developmentFund)}\n` +
+                `3. Premium Library & Examination Pass: ${formatINR(libraryExamFee)}\n` +
+                `--------------------------------------------------------\n` +
+                `✨ TOTAL ESTIMATED INVESTMENT (Per Annum): ${formatINR(totalAnnualInvestment)}\n\n` +
+                `*Note: One-time Refundable Security Deposit of ${formatINR(refundableSecurity)} is applicable during admissions separately.`
+            );
+        }
+
+        // Filter Logic System
+        function filterFees(category, buttonElement) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
+
+            if (category === 'all') {
+                renderFeeTable(financialRegistry);
+            } else {
+                const filtered = financialRegistry.filter(item => item.faculty === category);
+                renderFeeTable(filtered);
+            }
+        }
+
+        // Execute on Load
+        window.onload = () => {
+            renderFeeTable(financialRegistry);
+        };
+    </script>
+</body>
+</html>
